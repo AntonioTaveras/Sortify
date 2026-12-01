@@ -13,11 +13,11 @@
 #include "sortutils.h"
 using namespace std;
 
-string sortBy = "Popularity";
+string sortBy = "Popularity"; // global for songCompare
 string order = "Descending";
 
 bool comparison(const Song& a, const Song& b, const string& sortBy, const string& order)
-{
+{   // decides whether song A should come before song B
 	double valueA = 0;
 	double valueB = 0;
 
@@ -100,7 +100,7 @@ int main() {
 		cout << "Loaded " << songs.size() << " tracks.\n";
 	}
 
-	vector<Song> lastSorted;
+	vector<Song> lastSorted; // stores last sorted result for option "5. Show top N tracks" 
 	int choice = -1;
 	while (choice != 0)
 	{
@@ -198,7 +198,36 @@ int main() {
 
 		else if (choice == 4)
 		{
-			cout << "Compare: not implemented yet\n";
+			vector<Song> input = buildInput(songs, inputOrder);
+			vector<Song> mergeResult = input;
+			vector<Song> quickResult = input;
+
+			auto start = chrono::high_resolution_clock::now();						// time merge sort
+			uint64_t mergeComparisons = mergeSort(mergeResult, songCompare);
+			auto end = chrono::high_resolution_clock::now();
+			double mergeMs = chrono::duration<double, milli>(end - start).count();
+
+			start = chrono::high_resolution_clock::now();							// time quick sort
+			uint64_t quickComparisons = quickSort(quickResult, songCompare);
+			end = chrono::high_resolution_clock::now();
+			double quickMs = chrono::duration<double, milli>(end - start).count();
+
+			cout << "--- Results: " << sortBy << ", " << order << ", " << inputOrder << " input ---\n";
+			cout << left << setw(14) << "Algorithm" << setw(14) << "Time (ms)" << "Comparisons\n";
+			cout << left << setw(14) << "Merge Sort" << setw(14) << fixed << setprecision(2) << mergeMs << mergeComparisons << "\n";
+			cout << left << setw(14) << "Quick Sort" << setw(14) << quickMs << quickComparisons << "\n";
+
+			if (sameOrder(mergeResult, quickResult, songCompare))
+			{
+				cout << "Outputs match: YES\n";
+			}
+
+			else
+			{
+				cout << "Outputs match: NO\n";
+			}
+
+			lastSorted = mergeResult;
 		}
 
 		else if (choice == 5)

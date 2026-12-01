@@ -10,6 +10,52 @@
 #include "sortutils.h"
 using namespace std;
 
+bool comparison(const Song& a, const Song& b, string sortBy, string order)
+{
+	double valueA = 0;
+	double valueB = 0;
+
+	if (sortBy == "Popularity")
+	{
+		valueA = a.popularity;
+		valueB = b.popularity;
+	}
+
+	else if (sortBy == "Danceability")
+	{
+		valueA = a.danceability;
+		valueB = b.danceability;
+	}
+
+	else if (sortBy == "Energy")
+	{
+		valueA = a.energy;
+		valueB = b.energy;
+	}
+
+	else if (sortBy == "Tempo")
+	{
+		valueA = a.tempo;
+		valueB = b.tempo;
+	}
+
+	else if (sortBy == "Duration")
+	{
+		valueA = a.duration_ms;
+		valueB = b.duration_ms;
+	}
+
+	if (order == "Ascending")
+	{
+		return valueA < valueB;
+	}
+
+	else
+	{
+		return valueA > valueB;
+	}
+}
+
 int main() {
 	vector<Song> songs = loadSongs("data/dataset.csv");
 	string sortBy = "Popularity";

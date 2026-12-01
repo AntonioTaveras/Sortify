@@ -53,12 +53,12 @@ bool comparison(const Song& a, const Song& b, const string& sortBy, const string
 
 	if (order == "Ascending")
 	{
-		return valueA < valueB;
+		return valueA < valueB; // smaller values first
 	}
 
 	else
 	{
-		return valueA > valueB;
+		return valueA > valueB; // descending; larger values first
 	}
 }
 
@@ -104,6 +104,9 @@ int main() {
 	int choice = -1;
 	while (choice != 0)
 	{
+		cout << "\n";
+		cout << "\n";
+		cout << "\n";
 		cout << "========== SORTIFY ==========\n";
 		cout << "Currently sorting by: " << sortBy << "\n";
 		cout << "Order: " << order << "\n";
@@ -232,7 +235,36 @@ int main() {
 
 		else if (choice == 5)
 		{
-			cout << "Top N: not implemented yet\n";
+			if (lastSorted.empty())
+			{
+				cout << "Run or compare first (option 2, 3 , or 4).\n";
+			}
+
+			else
+			{
+				int n;
+				cout << "How many tracks? ";
+				cin >> n;
+
+				if (cin.fail())
+				{
+					cin.clear();
+					cin.ignore(1000, '\n');
+					cout << "Invalid number.\n";
+				}
+
+				else
+				{
+					// topNTracks expects a lowercase name, e.g. "popularity"
+					string attribute = sortBy;
+					for (int i = 0; i < attribute.size(); i++)
+					{
+						attribute[i] = tolower(attribute[i]);
+					}
+
+					topNTracks(lastSorted, n, attribute);
+				}
+			}
 		}
 
 		else if (choice == 6)

@@ -4,4 +4,4 @@ project(Sortify CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(sortify src/main.cpp)
+add_executable(sortify src/main.cpp src/song.cpp)

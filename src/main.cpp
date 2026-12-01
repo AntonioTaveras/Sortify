@@ -4,6 +4,10 @@
 #include <vector>
 #include <map>
 #include <unordered_map>
+#include "song.h"
+#include "mergesort.h"
+#include "quicksort.h"
+#include "sortutils.h"
 using namespace std;
 
 int main() {

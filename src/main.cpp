@@ -16,7 +16,7 @@ using namespace std;
 string sortBy = "Popularity";
 string order = "Descending";
 
-bool comparison(const Song& a, const Song& b, string sortBy, string order)
+bool comparison(const Song& a, const Song& b, const string& sortBy, const string& order)
 {
 	double valueA = 0;
 	double valueB = 0;
@@ -183,7 +183,17 @@ int main() {
 
 		else if (choice == 3)
 		{
-			cout << "Quick Sort: not implemented yet\n";
+			vector<Song> input = buildInput(songs, inputOrder);
+
+			auto start = chrono::high_resolution_clock::now();
+			uint64_t comparisons = quickSort(input, songCompare);
+			auto end = chrono::high_resolution_clock::now();
+			double ms = chrono::duration<double, milli>(end - start).count();
+
+			cout << "Quick Sort: " << fixed << setprecision(2) << ms << " ms, "
+				<< comparisons << " comparisons\n";
+
+			lastSorted = input;
 		}
 
 		else if (choice == 4)

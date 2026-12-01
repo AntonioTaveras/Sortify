@@ -4,11 +4,17 @@
 #include <vector>
 #include <map>
 #include <unordered_map>
+#include <chrono>
+#include <cstdint>
+
 #include "song.h"
 #include "mergesort.h"
 #include "quicksort.h"
 #include "sortutils.h"
 using namespace std;
+
+string sortBy = "Popularity";
+string order = "Descending";
 
 bool comparison(const Song& a, const Song& b, string sortBy, string order)
 {
@@ -56,10 +62,31 @@ bool comparison(const Song& a, const Song& b, string sortBy, string order)
 	}
 }
 
+bool songCompare(const Song& a, const Song& b)
+{
+	return comparison(a, b, sortBy, order);
+}
+
+vector<Song> buildInput(const vector<Song>& songs, string inputOrder)
+{
+	if (inputOrder == "Sorted")
+	{
+		return sortedCopy(songs, songCompare);
+	}
+
+	else if (inputOrder == "Reverse")
+	{
+		return reverseSortedCopy(songs, songCompare);
+	}
+
+	else
+	{
+		return shuffledCopy(songs);
+	}
+}
+
 int main() {
 	vector<Song> songs = loadSongs("data/dataset.csv");
-	string sortBy = "Popularity";
-	string order = "Descending";
 	string inputOrder = "Random";
 
 	if (songs.empty())
@@ -73,6 +100,7 @@ int main() {
 		cout << "Loaded " << songs.size() << " tracks.\n";
 	}
 
+	vector<Song> lastSorted;
 	int choice = -1;
 	while (choice != 0)
 	{
@@ -140,7 +168,17 @@ int main() {
 
 		else if (choice == 2)
 		{
-			cout << "Merge Sort: not implemented yet\n";
+			vector<Song> input = buildInput(songs, inputOrder);
+
+			auto start = chrono::high_resolution_clock::now();
+			uint64_t comparisons = mergeSort(input, songCompare);
+			auto end = chrono::high_resolution_clock::now();
+			double ms = chrono::duration<double, milli>(end - start).count();
+
+			cout << "Merge Sort: " << fixed << setprecision(2) << ms << " ms, "
+				<< comparisons << " comparisons\n";
+
+			lastSorted = input;
 		}
 
 		else if (choice == 3)

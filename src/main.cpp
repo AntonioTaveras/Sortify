@@ -11,10 +11,21 @@
 using namespace std;
 
 int main() {
-
+	vector<Song> songs = loadSongs("data/dataset.csv");
 	string sortBy = "Popularity";
 	string order = "Descending";
 	string inputOrder = "Random";
+
+	if (songs.empty())
+	{
+		cout << "Could not load songs.";
+		return 1;
+	}
+
+	else
+	{
+		cout << "Loaded " << songs.size() << " tracks.\n";
+	}
 
 	int choice = -1;
 	while (choice != 0)

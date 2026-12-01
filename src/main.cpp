@@ -13,17 +13,20 @@ using namespace std;
 int main() {
 
 	string sortBy = "Popularity";
+	string order = "Descending";
 
 	int choice = -1;
 	while (choice != 0)
 	{
 		cout << "========== SORTIFY ==========\n";
 		cout << "Currently sorting by: " << sortBy << "\n";
+		cout << "Order: " << order << "\n";
 		cout << "1. Sort by..?\n";
 		cout << "2. Run Merge Sort\n";
 		cout << "3. Run Quick Sort\n";
 		cout << "4. Run both and compare\n";
 		cout << "5. Show top N tracks\n";
+		cout << "6. Change order (ascending / descending)\n";
 		cout << "0. Exit\n";
 
 		cout << "> ";
@@ -40,7 +43,7 @@ int main() {
 		{
 			char letter;
 			cout << "a) Popularity  b) Danceability  c) Energy  d) Tempo  e) Duration\n";
-			cout << " Choose a letter: ";
+			cout << "Choose a letter: ";
 			cin >> letter;
 
 			if (letter == 'a')
@@ -92,6 +95,29 @@ int main() {
 		else if (choice == 5)
 		{
 			cout << "Top N: not implemented yet\n";
+		}
+
+		else if (choice == 6)
+		{
+			char letter;
+			cout << "a) Ascending  d) Descending\n";
+			cout << "Choose a letter: ";
+			cin >> letter;
+
+			if (letter == 'a')
+			{
+				order = "Ascending";
+			}
+
+			else if (letter == 'd')
+			{
+				order = "Descending";
+			}
+
+			else
+			{
+				cout << "Invalid letter, keeping current order.\n";
+			}
 		}
 
 		else if (choice == 0)

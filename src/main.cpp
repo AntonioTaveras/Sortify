@@ -14,6 +14,7 @@ int main() {
 
 	string sortBy = "Popularity";
 	string order = "Descending";
+	string inputOrder = "Random";
 
 	int choice = -1;
 	while (choice != 0)
@@ -21,12 +22,15 @@ int main() {
 		cout << "========== SORTIFY ==========\n";
 		cout << "Currently sorting by: " << sortBy << "\n";
 		cout << "Order: " << order << "\n";
+		cout << "Input Order: " << inputOrder << "\n";
+		cout << "\n";
 		cout << "1. Sort by..?\n";
 		cout << "2. Run Merge Sort\n";
 		cout << "3. Run Quick Sort\n";
 		cout << "4. Run both and compare\n";
 		cout << "5. Show top N tracks\n";
 		cout << "6. Change order (ascending / descending)\n";
+		cout << "7. Choose input order (random / sorted / reverse)\n";
 		cout << "0. Exit\n";
 
 		cout << "> ";
@@ -117,6 +121,34 @@ int main() {
 			else
 			{
 				cout << "Invalid letter, keeping current order.\n";
+			}
+		}
+
+		else if (choice == 7)
+		{
+			char letter;
+			cout << "r) Random  s) Sorted  v) Reverse\n";
+			cout << "Choose a letter: ";
+			cin >> letter;
+
+			if (letter == 'r')
+			{
+				inputOrder = "Random";
+			}
+
+			else if (letter == 's')
+			{
+				inputOrder = "Sorted";
+			}
+
+			else if (letter == 'v')
+			{
+				inputOrder = "Reverse";
+			}
+
+			else
+			{
+				cout << "Invalid letter, keeping current input order.\n";
 			}
 		}
 

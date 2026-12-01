@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <chrono>
 #include <cstdint>
+#include <cctype>
 
 #include "song.h"
 #include "mergesort.h"
@@ -86,6 +87,7 @@ vector<Song> buildInput(const vector<Song>& songs, string inputOrder)
 }
 
 int main() {
+
 	vector<Song> songs = loadSongs("data/dataset.csv");
 	string inputOrder = "Random";
 
@@ -137,6 +139,7 @@ int main() {
 			cout << "a) Popularity  b) Danceability  c) Energy  d) Tempo  e) Duration\n";
 			cout << "Choose a letter: ";
 			cin >> letter;
+			lastSorted.clear();
 
 			if (letter == 'a')
 			{
@@ -273,6 +276,7 @@ int main() {
 			cout << "a) Ascending  d) Descending\n";
 			cout << "Choose a letter: ";
 			cin >> letter;
+			lastSorted.clear();
 
 			if (letter == 'a')
 			{
